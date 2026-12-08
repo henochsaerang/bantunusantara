@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        @apply bg-slate-50 text-slate-700 antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-display);
+        letter-spacing: -0.022em;
+        @apply text-slate-900;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    ::selection {
+        @apply bg-emerald-200 text-emerald-950;
+    }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-emerald-500/60 ring-offset-2 ring-offset-white;
+    }
+}
+
+@layer components {
+    .bn-card {
+        @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm;
+    }
+
+    .bn-label {
+        @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500;
+    }
+
+    .bn-input {
+        @apply block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+    }
+
+    .bn-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .bn-btn-emerald {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .bn-btn-rose {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .bn-btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .bn-btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .bn-badge {
+        @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold;
+    }
+
+    .bn-tab {
+        @apply inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800;
+    }
+
+    .bn-tab-active {
+        @apply bg-white text-slate-900 shadow-sm ring-1 ring-slate-200;
+    }
+
+    .bn-table {
+        @apply w-full min-w-full border-separate border-spacing-0 text-left text-sm;
+    }
+
+    .bn-table th {
+        @apply border-b border-slate-200 bg-slate-50/80 px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500;
+    }
+
+    .bn-table td {
+        @apply border-b border-slate-100 px-4 py-3.5 align-top text-slate-600;
+    }
+}
+
+@layer utilities {
+    .bn-hero-grid {
+        background-image:
+            linear-gradient(to right, rgb(148 163 184 / 0.12) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(148 163 184 / 0.12) 1px, transparent 1px);
+        background-size: 56px 56px;
+    }
+
+    .bn-dot-grid {
+        background-image: radial-gradient(rgb(148 163 184 / 0.28) 1px, transparent 1px);
+        background-size: 18px 18px;
+    }
+
+    .bn-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(203 213 225) transparent;
+    }
+
+    .bn-scrollbar::-webkit-scrollbar {
+        height: 6px;
+        width: 6px;
+    }
+
+    .bn-scrollbar::-webkit-scrollbar-thumb {
+        border-radius: 9999px;
+        background-color: rgb(203 213 225);
+    }
+
+    .bn-animate-in {
+        animation: bn-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .bn-toast-in {
+        animation: bn-toast-in 0.25s ease-out both;
+    }
+
+    .bn-progress {
+        transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+@keyframes bn-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bn-toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Leaflet — CDN pada halaman detail kampanye */
+.leaflet-container {
+    font-family: var(--font-sans);
+    border-radius: 1rem;
+    z-index: 0;
+    background: #e2e8f0;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 30px rgb(15 23 42 / 0.15);
+}
+
+.leaflet-popup-content {
+    margin: 0.85rem 1rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
