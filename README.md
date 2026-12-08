@@ -2,6 +2,10 @@
 
 **Platform Crowdfunding & Live Crisis Humanitarian Tracker** — Laravel 12 · Livewire 3 · Tailwind CSS 4 · Laravel Reverb.
 
+> **Project UAS Framework Programming** — Henoch Abraham Saerang (23210035)  
+> **Repository:** [github.com/henochsaerang/bantunusantara](https://github.com/henochsaerang/bantunusantara)  
+> **Skrip video presentasi 15 menit:** [docs/SKRIP_VIDEO_UAS_15_MENIT.md](docs/SKRIP_VIDEO_UAS_15_MENIT.md)
+
 BantuNusantara menggabungkan penggalangan dana kemanusiaan yang transparan dengan pemantauan situasi lapangan (*live story*) serta pelaporan dampak korban/pengungsi agregat secara *real-time*. Seluruh alur dirancang dengan pendekatan **Legal Compliance-by-Design**: verifikasi legalitas PUB, perlindungan data pribadi UU PDP, dan pengendalian konten UU ITE.
 
 ![Beranda — Crisis Command Center](docs/screenshots/home.png)
